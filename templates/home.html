@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Welcome , {{ session.username }} ({{ session.role }})</h3>
+<a class="btn btn-primary mt-3" href="{{ url_for('patients') }}">Patients</a>
+<a class="btn btn-outline-primary mt-3" href="{{ url_for('appointments') }}">Appointments</a>
+<a class="btn btn-outline-dark mt-3" href="{{ url_for('dashboard') }}">Dashboard</a>
+<form method="post" action="{{ url_for('logout') }}">
+  <button class="btn btn-outline-secondary mt-3">Log out</button>
+</form>
+{% endblock %}

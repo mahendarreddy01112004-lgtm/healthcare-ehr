@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for('home') }}">Home</a>
+<h3 class="my-3">Dashboard</h3>
+<div class="row g-3">
+  {% for c in charts %}
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>{{ c.title }}</h5>
+      <canvas id="chart{{ loop.index0 }}"></canvas>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+  const charts = {{ charts|tojson }};
+  charts.forEach((c, i) => {
+    new Chart(document.getElementById("chart" + i), {
+      type: "bar",
+      data: { labels: c.labels, datasets: [{ data: c.values }] },
+      options: {
+        indexAxis: c.title.startsWith("Top") ? "y" : "x",
+        plugins: { legend: { display: false } }
+      }
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for('home') }}">Home</a>
+<h3 class="my-3">Upcoming appointments</h3>
+<table class="table table-striped bg-white">
+  <tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Reason</th></tr>
+  {% for a in appointments %}
+  <tr><td>{{ a.appointment_time }}</td><td>{{ a.first_name }} {{ a.last_name }}</td>
+      <td>{{ a.provider }}</td><td>{{ a.reason or '-' }}</td></tr>
+  {% else %}
+  <tr><td colspan="4">No appointments yet</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
