@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <form method="post" class="card p-4 mx-auto" style="max-width: 360px">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <h3 class="mb-3">EHR Login</h3>
   <input name="username" class="form-control mb-2" placeholder="Username" required>
   <input name="password" type="password" class="form-control mb-3" placeholder="Password" required>

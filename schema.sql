@@ -92,3 +92,8 @@ CREATE TABLE appointments (
   FOREIGN KEY (patient_id) REFERENCES patients(id),
   FOREIGN KEY (provider_id) REFERENCES providers(id)
 );
+ALTER TABLE patients ADD INDEX (last_name, first_name);
+ALTER TABLE encounters ADD INDEX (start_time);
+ALTER TABLE conditions ADD INDEX (start_date);
+ALTER TABLE medications ADD INDEX (start_date);
+ALTER TABLE allergies ADD INDEX (start_date);

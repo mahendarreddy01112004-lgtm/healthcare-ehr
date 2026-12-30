@@ -1,10 +1,10 @@
+from db import connect
 from getpass import getpass
 import pymysql
 from werkzeug.security import generate_password_hash
 from config import DB_PASSWORD
 
-db = pymysql.connect(user="root", password=DB_PASSWORD, database="ehr",
-                     unix_socket="/tmp/mysql.sock")
+db = connect()
 with db.cursor() as cur:
     for username, role in [("doctor", "doctor"), ("reception", "receptionist")]:
         password = getpass(f"New password for {username}: ")

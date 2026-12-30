@@ -1,10 +1,9 @@
+from db import connect
 import csv
 from getpass import getpass
 import pymysql
 
-db = pymysql.connect(user="root", password=getpass("MySQL password: "),
-                     database="ehr", unix_socket="/tmp/mysql.sock",
-                     charset="utf8mb4")
+db = connect()
 
 # Each pair is "table column": "CSV column"
 TABLES = {

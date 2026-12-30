@@ -2,6 +2,7 @@
 {% block content %}
 <h3>Book for {{ p.first_name }} {{ p.last_name }}</h3>
 <form method="post" class="card p-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label class="form-label">Doctor</label>
   <select name="provider" class="form-select mb-2" required>
     {% for d in providers %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}

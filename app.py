@@ -1,25 +1,44 @@
+from flask_wtf.csrf import CSRFProtect
+from db import connect, setting
 from flask import Flask, render_template, request, redirect, url_for, session, flash, abort
 from uuid import uuid4
 from datetime import date, datetime
 import pymysql
 from werkzeug.security import check_password_hash
-from config import DB_PASSWORD, SECRET_KEY
+
 from functools import wraps
 app = Flask(__name__)
-app.secret_key = SECRET_KEY
+app.secret_key = setting("SECRET_KEY")
+CSRFProtect(app)
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 def get_db():
-    return pymysql.connect(user="root", password=DB_PASSWORD, database="ehr",
-                           unix_socket="/tmp/mysql.sock", charset="utf8mb4",
-                           cursorclass=pymysql.cursors.DictCursor)
-
+    return connect(cursorclass=pymysql.cursors.DictCursor)
 @app.route("/")
 def home():
     if "user_id" not in session:
         return redirect(url_for("login"))
-    return render_template("home.html")
-
+    n = "SELECT COUNT(*) AS n FROM "
+    cards = [  # label, table/filter, link, icon, colour, doctor only
+        ("Patients", "patients", url_for("patients"), "people", "blue", False),
+        ("Today's visits", "appointments WHERE DATE(appointment_time) = CURDATE()",
+         url_for("records", kind="today"), "calendar-check", "green", False),
+        ("Upcoming appointments", "appointments WHERE appointment_time >= NOW()",
+         url_for("appointments"), "clock", "teal", False),
+        ("Clinicians", "providers", url_for("records", kind="clinicians"), "person-badge", "blue", False),
+        ("All visits", "encounters", url_for("records", kind="visits"), "hospital", "green", True),
+        ("Conditions", "conditions", url_for("records", kind="conditions"), "heart-pulse", "teal", True),
+        ("Medications", "medications", url_for("records", kind="medications"), "capsule", "blue", True),
+        ("Allergies", "allergies", url_for("records", kind="allergies"), "shield-exclamation", "green", True),
+    ]
+    stats = []
+    with get_db() as db, db.cursor() as cur:
+        for label, source, link, icon, colour, private in cards:
+            if private and session["role"] != "doctor":
+                continue
+            cur.execute(n + source)
+            stats.append((label, cur.fetchone()["n"], link, icon, colour))
+    return render_template("home.html", stats=stats)
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -197,6 +216,35 @@ def dashboard():
                            "labels": [r["label"] for r in rows],
                            "values": [r["total"] for r in rows]})
     return render_template("dashboard.html", charts=charts)
+@app.route("/records/<kind>")
+@login_required
+def records(kind):
+    who = "CONCAT(p.first_name, ' ', p.last_name) AS Patient"
+    join = " x JOIN patients p ON p.id = x.patient_id "
+    pages = {
+        "today": f"SELECT x.appointment_time AS Time, {who}, x.reason AS Reason FROM appointments{join}"
+                 "WHERE DATE(x.appointment_time) = CURDATE() ORDER BY x.appointment_time",
+        "clinicians": "SELECT name AS Clinician, speciality AS Speciality FROM providers ORDER BY name",
+        "visits": f"SELECT x.start_time AS Date, {who}, x.description AS Details FROM encounters{join}"
+                  "ORDER BY x.start_time DESC",
+    }
+    for name in ["conditions", "medications", "allergies"]:
+        pages[name] = (f"SELECT x.start_date AS Date, {who}, x.description AS Details "
+                       f"FROM {name}{join}ORDER BY x.start_date DESC")
+    if kind not in pages:
+        abort(404)
+    if kind not in ("today", "clinicians") and session["role"] != "doctor":
+        abort(403)
+    with get_db() as db, db.cursor() as cur:
+        cur.execute(pages[kind] + " LIMIT 100")
+        rows = cur.fetchall()
+    title = "Today's visits" if kind == "today" else kind.capitalize()
+    return render_template("records.html", title=title, rows=rows)
+
+@app.route("/contact")
+@login_required
+def contact():
+    return render_template("contact.html")
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)

@@ -2,6 +2,7 @@
 {% block content %}
 <a href="{{ url_for('patients') }}">Back to patients</a>
 <form method="post" class="card p-4 mt-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   {% for name, label, type, size in [
       ("first_name", "First name", "text", 100),
       ("last_name", "Last name", "text", 100),

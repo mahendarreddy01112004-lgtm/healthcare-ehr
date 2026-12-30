@@ -1,10 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-<h3>Welcome , {{ session.username }} ({{ session.role }})</h3>
-<a class="btn btn-primary mt-3" href="{{ url_for('patients') }}">Patients</a>
-<a class="btn btn-outline-primary mt-3" href="{{ url_for('appointments') }}">Appointments</a>
-<a class="btn btn-outline-dark mt-3" href="{{ url_for('dashboard') }}">Dashboard</a>
-<form method="post" action="{{ url_for('logout') }}">
-  <button class="btn btn-outline-secondary mt-3">Log out</button>
-</form>
+<div class="row g-4">
+  {% for label, total, link, icon, colour in stats %}
+  <div class="col-sm-6 col-lg-4">
+    <div class="card stat {{ colour }} p-4 h-100">
+      <i class="bi bi-{{ icon }} fs-1 float-end"></i>
+      <div>{{ label }}</div>
+      <div class="number">{{ "{:,}".format(total) }}</div>
+      <a href="{{ link }}">View more</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
 {% endblock %}
