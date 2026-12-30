@@ -32,7 +32,10 @@ Note: `schema.sql` deletes any existing `ehr` database.
 This is a learning project, not for real patient data. It has no CSRF protection or audit log yet and runs only on my machine.
 
 ## Screenshots
-![Dashboard](Screenshots/Users/marammahendarreddy/Desktop/Screenshot 2026-12-30 at 3.38.35 PM.png)
-![Dashboard](Screenshots/Users/marammahendarreddy/Desktop/Screenshot 2026-12-30 at 3.38.56 PM.png)
-![Dashboard](Screenshots/Users/marammahendarreddy/Desktop/Screenshot 2026-12-30 at 3.39.06 PM.png)
-![Dashboard](Screenshots/Users/marammahendarreddy/Desktop/Screenshot 2026-12-30 at 3.39.16 PM.png)
+![Login](screenshots/1.png)
+
+![Patient list](screenshots/2.png)
+
+![Patient profile](screenshots/3.png)
+
+![Dashboard](screenshots/4.png)
