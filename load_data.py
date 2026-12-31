@@ -43,7 +43,11 @@ with db.cursor() as cur:
                     for row in csv.DictReader(f)]
         names = ", ".join(columns)
         marks = ", ".join(["%s"] * len(columns))
-        cur.executemany(f"INSERT INTO {table} ({names}) VALUES ({marks})", rows)
+        for i in range(0, len(rows), 5000):
+            cur.executemany(f"INSERT INTO {table} ({names}) VALUES ({marks})",
+                            rows[i:i + 5000])
+            db.commit()
+            print(f"{table}: {min(i + 5000, len(rows))} of {len(rows)}")
         cur.execute(f"SELECT COUNT(*) FROM {table}")
         print(f"{table}: CSV {len(rows)}, database {cur.fetchone()[0]}")
 

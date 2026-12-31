@@ -17,6 +17,7 @@ def connect(**extra):
         options.update(host=setting("DB_HOST"), port=int(setting("DB_PORT", 4000)),
                        ssl_ca=certifi.where(), ssl_verify_cert=True,
                        ssl_verify_identity=True)
+        options["init_command"] = "SET time_zone = '+05:30'"
     else:
         options["unix_socket"] = "/tmp/mysql.sock"
     return pymysql.connect(**options, **extra)
