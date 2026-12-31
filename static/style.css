@@ -14,3 +14,4 @@ h3, h5 { color:#0b3c6f; font-weight:700; }
 .btn-primary { background:#1565c0; border-color:#1565c0; }
 .btn-success { background:#0f8a6a; border-color:#0f8a6a; }
 .table th { background:#0b3c6f; color:#fff; }
+.doctor { height:190px; width:auto; max-width:30%; object-fit:contain; object-position:bottom; }

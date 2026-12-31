@@ -9,14 +9,20 @@
   <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
 </head>
 <body>
-  <header class="topbar text-center py-4">
-    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="#fff"/>
-      <path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#0f8a6a"/>
-      <path d="M10 33h14l5-9 7 17 5-8h13" fill="none" stroke="#0b3c6f" stroke-width="3"/>
-    </svg>
-    <h1>Dr. MMR</h1>
-  </header>
+<header class="topbar pt-3">
+  <div class="container d-flex align-items-endjustify-content-center justify-content-md-between">
+    <img src="{{ url_for('static', filename='images/doctor-left.png') }}" alt="" class="doctor d-none d-md-block">
+    <div class="text-center pb-3">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#fff"/>
+        <path d="M26 12h12v14h14v12H38v14H26V38H12V26h14z" fill="#0f8a6a"/>
+        <path d="M10 33h14l5-9 7 17 5-8h13" fill="none" stroke="#0b3c6f" stroke-width="3"/>
+      </svg>
+      <h1>Dr. MMR</h1>
+    </div>
+    <img src="{{ url_for('static', filename='images/doctor-right.png') }}" alt="" class="doctor d-none d-md-block">
+  </div>
+</header>
   {% if session.user_id %}
   <nav class="menu d-flex flex-wrap justify-content-center gap-4 py-3">
     <a href="{{ url_for('home') }}">Home</a>
@@ -37,11 +43,16 @@
   </main>
 <footer class="topbar py-4 mt-5">
   <div class="container row mx-auto g-4">
-    <div class="col-md-6"><h6>Quick links</h6>
+    <div class="col-md-4"><h6>Quick links</h6>
       <a href="{{ url_for('home') }}">Home</a><br>
       {% if session.user_id %}<a href="{{ url_for('contact') }}">Contact</a>{% endif %}
     </div>
-    <div class="col-md-6"><h6>Contact</h6>
+    <div class="col-md-4"><h6>External links</h6>
+      <a href="https://www.sparshhospital.com/specialities/dentistry/" target="_blank" rel="noopener noreferrer">Dental: SPARSH (external) ↗</a><br>
+      <a href="https://cutis.org.in/" target="_blank" rel="noopener noreferrer">Skin: Cutis (external) ↗</a><br>
+      <a href="https://www.sakraworldhospital.com/" target="_blank" rel="noopener noreferrer">Speciality: Sakra (external) ↗</a>
+    </div>
+    <div class="col-md-4"><h6>Contact</h6>
       mahendarreddy01112004@gmail.com<br>+91 6281504826
     </div>
   </div>
