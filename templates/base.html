@@ -35,15 +35,16 @@
     {% for message in get_flashed_messages() %}<div class="alert alert-danger">{{ message }}</div>{% endfor %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="topbar py-4 mt-5">
-    <div class="container row mx-auto g-4">
-      <div class="col-md-4"><h6>About</h6>An EHR learning project built with Flask and MySQL.</div>
-      <div class="col-md-4"><h6>Quick links</h6>
-        <a href="{{ url_for('home') }}">Home</a><br>
-        {% if session.user_id %}<a href="{{ url_for('contact') }}">Contact</a>{% endif %}</div>
-      <div class="col-md-4"><h6>contact</h6>mahendarreddy01112004@gmail.com<br>+91 6281504826</div>
-      <p class="text-center mb-0">Demo project, synthetic data</p>
+<footer class="topbar py-4 mt-5">
+  <div class="container row mx-auto g-4">
+    <div class="col-md-6"><h6>Quick links</h6>
+      <a href="{{ url_for('home') }}">Home</a><br>
+      {% if session.user_id %}<a href="{{ url_for('contact') }}">Contact</a>{% endif %}
     </div>
-  </footer>
+    <div class="col-md-6"><h6>Contact</h6>
+      mahendarreddy01112004@gmail.com<br>+91 6281504826
+    </div>
+  </div>
+</footer>
 </body>
 </html>
